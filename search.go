@@ -61,7 +61,7 @@ func (j *JumpServer) handleSearch(w http.ResponseWriter, r *http.Request) {
 }
 
 // Helper function to search by specific field
-func (j *JumpServer) searchByField(query string, field string, matcher func(*Hostname) bool) SearchResults {
+func (j *JumpServer) searchByField(query, field string, matcher func(*Hostname) bool) SearchResults {
 	var results SearchResults
 	for _, host := range j.Hostnames {
 		if matcher(host) {
